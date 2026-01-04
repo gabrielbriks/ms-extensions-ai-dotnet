@@ -1,0 +1,37 @@
+@MsExtensionAi_HostAddress = http://localhost:5132
+
+### Root (health check)
+GET {{MsExtensionAi_HostAddress}}/
+Accept: application/json
+
+###
+# POST simple prompt
+POST {{MsExtensionAi_HostAddress}}/
+Content-Type: application/json
+Accept: application/json
+
+{
+	"prompt": "Qual o composto da água?"
+}
+
+###
+# POST using ChatRole (no cache)
+POST {{MsExtensionAi_HostAddress}}/v2
+Content-Type: application/json
+Accept: application/json
+
+{
+	"prompt": "Explique a fotossíntese em até 50 palavras."
+}
+
+###
+# POST using ChatRole + cache
+POST {{MsExtensionAi_HostAddress}}/v3
+Content-Type: application/json
+Accept: application/json
+
+{
+	"prompt": "Qual a capital do Brasil?"
+}
+
+###
